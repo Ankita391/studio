@@ -1,33 +1,37 @@
 'use client';
 
-import { useSearchParams } from 'next/navigation';
-import { useState, useEffect, useMemo } from 'react';
-import type { Order, OrderStatus } from '@/lib/types';
+import { useParams } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import type { OrderStatus } from '@/lib/types';
 import { OrderDetailsCard } from './components/order-details-card';
 import { PaymentForm } from './components/payment-form';
 import { OrderStatusTracker } from './components/order-status-tracker';
 import { Card } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle, Package, Truck } from 'lucide-react';
+import { CheckCircle, Package, Truck, Info } from 'lucide-react';
+import { useOrders } from '@/app/context/order-context';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
-export default function OrderPage({ params }: { params: { id: string } }) {
-  const searchParams = useSearchParams();
+export default function OrderPage() {
+  const params = useParams();
   const { toast } = useToast();
+  const { orders, updateOrderStatus } = useOrders();
+  const id = params.id as string;
 
-  const order: Order = useMemo(() => ({
-    id: params.id,
-    orderName: searchParams.get('orderName') || 'N/A',
-    customerName: searchParams.get('customerName') || 'N/A',
-    createdAt: searchParams.get('createdAt') || new Date().toISOString(),
-    amount: parseFloat(searchParams.get('amount') || '0'),
-    address: searchParams.get('address') || 'N/A',
-    status: 'placed', // Initial status
-  }), [params.id, searchParams]);
+  const order = orders.find(o => o.id === id);
 
-  const [status, setStatus] = useState<OrderStatus>(order.status);
+  const [status, setStatus] = useState<OrderStatus>(order?.status || 'placed');
+
+  useEffect(() => {
+    if (order) {
+      setStatus(order.status);
+    }
+  }, [order]);
+
 
   const handlePaymentSuccess = () => {
-    setStatus('paid');
+    updateOrderStatus(id, 'paid');
     toast({
         title: "Payment Successful",
         description: "Your order is now being processed.",
@@ -35,15 +39,33 @@ export default function OrderPage({ params }: { params: { id: string } }) {
   };
 
   useEffect(() => {
+    // This effect simulates the order lifecycle progression
     if (status === 'paid') {
-      const shipTimeout = setTimeout(() => setStatus('shipped'), 2500);
+      const shipTimeout = setTimeout(() => updateOrderStatus(id, 'shipped'), 2500);
       return () => clearTimeout(shipTimeout);
     }
     if (status === 'shipped') {
-      const deliverTimeout = setTimeout(() => setStatus('delivered'), 5000);
+      const deliverTimeout = setTimeout(() => updateOrderStatus(id, 'delivered'), 5000);
       return () => clearTimeout(deliverTimeout);
     }
-  }, [status]);
+  }, [status, id, updateOrderStatus]);
+
+  if (!order) {
+    return (
+        <div className="container mx-auto px-4 md:px-6 py-8 md:py-12 text-center">
+            <Card className="max-w-md mx-auto p-8">
+                <Info className="h-16 w-16 text-destructive mx-auto" />
+                <h2 className="mt-4 text-2xl font-bold">Order Not Found</h2>
+                <p className="mt-2 text-muted-foreground">
+                    The order you are looking for does not exist. It may have been removed or the ID is incorrect.
+                </p>
+                <Button asChild className="mt-6">
+                    <Link href="/inventory">Back to Inventory</Link>
+                </Button>
+            </Card>
+        </div>
+    )
+  }
 
   const renderStatusContent = () => {
     switch (status) {

@@ -1,6 +1,6 @@
 import type { Order } from '@/lib/types';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { Package, User, Calendar, MapPin, DollarSign } from 'lucide-react';
+import { Package, User, Calendar, MapPin, IndianRupee } from 'lucide-react';
 import { format } from 'date-fns';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -45,10 +45,10 @@ export function OrderDetailsCard({ order }: { order: Order & {status: string} })
           </div>
         </div>
          <div className="flex items-start gap-3">
-          <DollarSign className="h-4 w-4 mt-1 flex-shrink-0 text-muted-foreground" />
+          <IndianRupee className="h-4 w-4 mt-1 flex-shrink-0 text-muted-foreground" />
           <div>
             <p className="text-muted-foreground text-xs">Amount</p>
-            <span>${order.amount.toFixed(2)}</span>
+            <span>₹{order.amount.toFixed(2)}</span>
           </div>
         </div>
         <div className="flex items-start gap-3">

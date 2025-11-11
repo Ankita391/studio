@@ -38,7 +38,7 @@ export function LoginForm({ onLoginSuccess }: { onLoginSuccess: () => void }) {
       // Simulate API call
       setTimeout(() => {
         // In a real app, you'd verify credentials. Here we just log in.
-        login({ email: values.email, name: 'Demo User' });
+        login({ email: values.email });
         toast({ title: 'Login Successful', description: 'Welcome back!' });
         onLoginSuccess();
       }, 1000);

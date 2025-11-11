@@ -38,7 +38,7 @@ export function SignupForm({ onSignupSuccess }: { onSignupSuccess: () => void })
     startTransition(() => {
       // Simulate API call for signup
       setTimeout(() => {
-        login({ name: values.name, email: values.email });
+        login({ email: values.email });
         toast({ title: 'Signup Successful', description: 'Welcome to OrderFlow!' });
         onSignupSuccess();
       }, 1000);

@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/app/components/header';
 import { cn } from '@/lib/utils';
 import { AuthProvider } from '@/app/context/auth-context';
+import { OrderProvider } from '@/app/context/order-context';
 import { Footer } from '@/app/components/footer';
 
 export const metadata: Metadata = {
@@ -25,13 +26,17 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased min-h-screen flex flex-col bg-background/80')}>
         <AuthProvider>
-          <Header />
-          <main className="flex-1">
-            {children}
-          </main>
-          <Footer />
-          <Toaster />
+          <OrderProvider>
+            <Header />
+            <main className="flex-1">
+              {children}
+            </main>
+            <Footer />
+            <Toaster />
+          </OrderProvider>
         </AuthProvider>
       </body>
     </html>
   );
+
+}

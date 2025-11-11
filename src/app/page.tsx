@@ -1,7 +1,5 @@
 import Image from 'next/image';
 import placeholderImagesData from '@/lib/placeholder-images.json';
-import Link from 'next/link';
-import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const heroImage = placeholderImagesData.placeholderImages[0];
@@ -18,14 +16,9 @@ export default function Home() {
             real-time solution to manage your entire order process with
             professionalism and trust.
           </p>
-          <div className="flex gap-4">
-            <Button asChild size="lg">
-              <Link href="/create-order">Create an Order</Link>
-            </Button>
-            <Button asChild variant="secondary" size="lg">
-              <Link href="/inventory">View Inventory</Link>
-            </Button>
-          </div>
+           <p className="text-base text-foreground/70">
+            Our platform offers a comprehensive suite of tools to track orders, manage inventory, handle payments, and monitor deliveries, all from a single, intuitive interface. Boost your efficiency and elevate customer satisfaction with OrderFlow.
+          </p>
         </div>
 
         {heroImage && (
