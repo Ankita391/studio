@@ -1,12 +1,7 @@
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from '@/components/ui/card';
-import { OrderCreationForm } from '@/app/components/order-creation-form';
 import Image from 'next/image';
 import placeholderImagesData from '@/lib/placeholder-images.json';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
   const heroImage = placeholderImagesData.placeholderImages[0];
@@ -23,29 +18,28 @@ export default function Home() {
             real-time solution to manage your entire order process with
             professionalism and trust.
           </p>
-          {heroImage && (
-            <div className="rounded-lg overflow-hidden shadow-2xl aspect-video">
-              <Image
-                src={heroImage.imageUrl}
-                alt={heroImage.description}
-                data-ai-hint={heroImage.imageHint}
-                width={1200}
-                height={675}
-                className="w-full h-full object-cover"
-              />
-            </div>
-          )}
+          <div className="flex gap-4">
+            <Button asChild size="lg">
+              <Link href="/create-order">Create an Order</Link>
+            </Button>
+            <Button asChild variant="secondary" size="lg">
+              <Link href="/inventory">View Inventory</Link>
+            </Button>
+          </div>
         </div>
 
-        <Card className="shadow-2xl">
-          <CardHeader>
-            <CardTitle className="text-2xl">Create a New Order</CardTitle>
-            <CardDescription>
-              Fill in the details below to start the process.
-            </CardDescription>
-          </CardHeader>
-          <OrderCreationForm />
-        </Card>
+        {heroImage && (
+          <div className="rounded-lg overflow-hidden shadow-2xl aspect-video">
+            <Image
+              src={heroImage.imageUrl}
+              alt={heroImage.description}
+              data-ai-hint={heroImage.imageHint}
+              width={1200}
+              height={675}
+              className="w-full h-full object-cover"
+            />
+          </div>
+        )}
       </div>
     </div>
   );

@@ -82,3 +82,9 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+    .glass-morphism {
+        @apply bg-card/60 backdrop-blur-lg border border-white/20;
+    }
+}

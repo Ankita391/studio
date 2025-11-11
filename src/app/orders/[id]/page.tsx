@@ -19,9 +19,12 @@ export default function OrderPage({ params }: { params: { id: string } }) {
     orderName: searchParams.get('orderName') || 'N/A',
     customerName: searchParams.get('customerName') || 'N/A',
     createdAt: searchParams.get('createdAt') || new Date().toISOString(),
+    amount: parseFloat(searchParams.get('amount') || '0'),
+    address: searchParams.get('address') || 'N/A',
+    status: 'placed', // Initial status
   }), [params.id, searchParams]);
 
-  const [status, setStatus] = useState<OrderStatus>('placed');
+  const [status, setStatus] = useState<OrderStatus>(order.status);
 
   const handlePaymentSuccess = () => {
     setStatus('paid');
@@ -45,7 +48,7 @@ export default function OrderPage({ params }: { params: { id: string } }) {
   const renderStatusContent = () => {
     switch (status) {
       case 'placed':
-        return <PaymentForm onSubmit={handlePaymentSuccess} />;
+        return <PaymentForm order={order} onSubmit={handlePaymentSuccess} />;
       case 'paid':
         return (
           <div className="text-center p-8 flex flex-col items-center gap-4">
@@ -85,7 +88,7 @@ export default function OrderPage({ params }: { params: { id: string } }) {
           </Card>
         </div>
         <div className="lg:col-span-1">
-          <OrderDetailsCard order={order} />
+          <OrderDetailsCard order={{...order, status}} />
         </div>
       </div>
     </div>

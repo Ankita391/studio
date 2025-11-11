@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/form';
 import { useTransition } from 'react';
 import { Loader2 } from 'lucide-react';
+import type { Order } from '@/lib/types';
 
 const paymentSchema = z.object({
   name: z.string().min(2, { message: 'Name is required' }),
@@ -27,18 +28,19 @@ const paymentSchema = z.object({
 });
 
 type PaymentFormProps = {
+  order: Order;
   onSubmit: () => void;
 };
 
-export function PaymentForm({ onSubmit }: PaymentFormProps) {
+export function PaymentForm({ order, onSubmit }: PaymentFormProps) {
   const [isPending, startTransition] = useTransition();
 
   const form = useForm<z.infer<typeof paymentSchema>>({
     resolver: zodResolver(paymentSchema),
     defaultValues: {
-      name: '',
+      name: order.customerName,
       upiId: '',
-      amount: 199.99,
+      amount: order.amount,
     },
   });
 
@@ -69,7 +71,7 @@ export function PaymentForm({ onSubmit }: PaymentFormProps) {
               <FormItem>
                 <FormLabel>Name on Account</FormLabel>
                 <FormControl>
-                  <Input placeholder="John Doe" {...field} />
+                  <Input placeholder="John Doe" {...field} readOnly />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -95,7 +97,7 @@ export function PaymentForm({ onSubmit }: PaymentFormProps) {
               <FormItem>
                 <FormLabel>Amount</FormLabel>
                 <FormControl>
-                  <Input type="number" step="0.01" {...field} />
+                  <Input type="number" step="0.01" {...field} readOnly />
                 </FormControl>
                 <FormMessage />
               </FormItem>

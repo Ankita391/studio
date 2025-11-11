@@ -6,7 +6,10 @@ export type Order = {
   id: string;
   orderName: string;
   customerName: string;
+  amount: number;
+  address: string;
   createdAt: string;
+  status: OrderStatus;
 };
 
 export type PaymentDetails = {
